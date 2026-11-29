@@ -197,6 +197,20 @@
     <xs:annotation><xs:documentation>Edits each child element at Target (such as the series of a chart) with the settings it contains; Add buttons insert new ones.</xs:documentation></xs:annotation>
     <xs:choice minOccurs="0" maxOccurs="unbounded">
       <xs:group ref="ItemContent"/>
+      <xs:element name="Items" type="ItemsType">
+        <xs:annotation><xs:documentation>The children of each item, such as the points of each series, with targets relative to the item.</xs:documentation></xs:annotation>
+      </xs:element>
+      <xs:element name="SubItems">
+        <xs:annotation><xs:documentation>The item's own children, listed like the items (same Target, ItemType, settings and Add buttons) at any depth, such as the submenus of a menu.</xs:documentation></xs:annotation>
+        <xs:complexType>
+          <xs:attribute name="Label" type="xs:string" use="required"/>
+          <xs:attribute name="ToolTip" type="xs:string"/>
+          <xs:attribute name="Description" type="xs:string"/>
+          <xs:attribute name="When" type="xs:string">
+            <xs:annotation><xs:documentation>Shows the list only for the items where the conditions hold, such as is:MenuItem among menu items and separators.</xs:documentation></xs:annotation>
+          </xs:attribute>
+        </xs:complexType>
+      </xs:element>
       <xs:element name="Add">
         <xs:complexType>
           <xs:sequence>
