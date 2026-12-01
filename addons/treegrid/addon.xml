@@ -28,6 +28,11 @@
     <Screenshot File="assets/Budget.png" />
   </Screenshots>
 
+  <Templates>
+    <Template Id="demo" Name="TreeGrid demo" File="templates/demo.zip" StartFile="MainWindow.xaml"
+              Description="A window with the team tree grid of the gallery." />
+  </Templates>
+
   <Skills>
     <Skill Name="treegrid" Files="reference/columns.md, reference/features.md" />
   </Skills>
