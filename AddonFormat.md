@@ -97,7 +97,7 @@ A unit test fails if a folder is missing from the index or the other way round, 
 
 ### Templates
 
-A template is a solution zip in the layout XAML.io stores: one folder per project with its `.csproj`, plus the `.sln`. The easiest way to make one is to build the project in XAML.io and use *Download as zip*; the `.Browser` and `.Simulator` host projects it contains are ignored. Keep only the packages the template needs beyond the defaults: the built-in OpenSilver packages are added when the template opens, at the IDE's current versions.
+A template is a solution zip in the layout XAML.io stores: one folder per project with its `.csproj`, plus the `.slnx` (or legacy `.sln`). The easiest way to make one is to build the project in XAML.io and use *Download as zip*; the `.Browser` and `.Simulator` host projects it contains are ignored. Keep only the packages the template needs beyond the defaults: the built-in OpenSilver packages are added when the template opens, at the IDE's current versions.
 
 The add-on is enabled in the new project even if the template does not reference its package, but referencing it keeps the template usable on its own.
 
@@ -251,6 +251,7 @@ Icons are single-color: XAML.io repaints every element that has a `fill` or `str
 - Draw in any one color, such as `#000`, set with `fill` and `stroke` **attributes**, on the `<svg>` (inherited) or on the shapes. Colors set in `style` attributes or CSS are not repainted, so they stay as drawn on every background.
 - Use `fill="none"` for outlines. A shape that gets no `fill` attribute, neither its own nor the `<svg>`'s, is drawn black and never repainted, which is invisible on the dark rail.
 - Gradients, images, text and multiple colors are lost or unreadable at this size.
+- Draw lines as strokes about 1.5 wide on a `0 0 24 24` grid, so that they look as thick as those of the other icons. The icons of the built-in add-ons use exactly that, except for logos and the rail icons (a unit test checks it). Keep fills for small marks such as dots, and for the part of an icon to highlight, such as a header row.
 
 ## `<id>/designer.xml`
 

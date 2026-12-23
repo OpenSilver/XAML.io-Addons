@@ -1,34 +1,32 @@
 <Icons xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../../schemas/icons.xsd">
   <Icon Name="treegrid">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.4">
-      <rect x="2.5" y="3.5" width="19" height="17" rx="1.5" />
-      <rect x="2.5" y="3.5" width="19" height="4" rx="1.5" fill="#000" />
-      <path d="M5 10.5h3M8.5 14h3M8.5 17.5h3M6 11v6.5h2.5M6 14h2.5M14.5 10.5h4.5M14.5 14h4.5M14.5 17.5h4.5" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.75" y="3.75" width="18.5" height="16.5" rx="1.5" />
+      <rect x="2.75" y="3.75" width="18.5" height="4.25" rx="1.5" fill="#000" stroke="none" />
+      <path d="M5.75 11h3.5M8.25 14h3M8.25 17h3M15 11h3.25M15 14h3.25M15 17h3.25" />
     </svg>
   </Icon>
   <Icon Name="projectplan">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round">
-      <rect x="3" y="4" width="9" height="3.2" rx="1" fill="#000" />
-      <rect x="7" y="10.4" width="9" height="3.2" rx="1" />
-      <rect x="11" y="16.8" width="10" height="3.2" rx="1" />
-      <path d="M4.5 7.5v4.5h2.5M8.5 13.8v4.6H11" stroke-opacity="0.6" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.75" y="3.25" width="8.5" height="3.5" rx="1" fill="#000" />
+      <rect x="8" y="10.25" width="8" height="3.5" rx="1" />
+      <rect x="12.75" y="17.25" width="8.5" height="3.5" rx="1" />
+      <path d="M5 6.75V11a1 1 0 0 0 1 1h2M10.25 13.75V18a1 1 0 0 0 1 1h1.5" />
     </svg>
   </Icon>
   <Icon Name="fileexplorer">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.4" stroke-linejoin="round">
-      <path d="M2.5 5.5a1 1 0 0 1 1-1h4l1.5 1.8h4.5a1 1 0 0 1 1 1V9H2.5Z" fill="#000" />
-      <path d="M2.5 9h12v1" />
-      <path d="M5.5 9v10.5h4M5.5 14.5h4" stroke-opacity="0.6" />
-      <rect x="10" y="12.8" width="11.5" height="3.4" rx="0.8" />
-      <rect x="10" y="17.8" width="11.5" height="3.4" rx="0.8" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.75 4a1 1 0 0 1 1-1h3l1.5 1.75h4a1 1 0 0 1 1 1V8.5H2.75Z" fill="#000" />
+      <rect x="10.25" y="11.75" width="11" height="3.5" rx="1" />
+      <rect x="10.25" y="17.75" width="11" height="3.5" rx="1" />
+      <path d="M5.75 8.5v10a1 1 0 0 0 1 1h3.5M5.75 13.5h4.5" />
     </svg>
   </Icon>
   <Icon Name="budget">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round">
-      <path d="M3 5h8M6 10h7M6 15h7M3 20h8" />
-      <path d="M16 5h5M17 10h4M17 15h4M16 20h5" stroke-opacity="0.6" />
-      <circle cx="3.5" cy="10" r="0.9" fill="#000" stroke="none" />
-      <circle cx="3.5" cy="15" r="0.9" fill="#000" stroke="none" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2.75 5h8M6.75 10h6M6.75 15h6M2.75 20h8M16 5h5.25M17.5 10h3.75M17.5 15h3.75M16 20h5.25" />
+      <circle cx="3.5" cy="10" r="1.1" fill="#000" stroke="none" />
+      <circle cx="3.5" cy="15" r="1.1" fill="#000" stroke="none" />
     </svg>
   </Icon>
   <Icon Name="palette">
@@ -41,26 +39,26 @@
     </svg>
   </Icon>
   <Icon Name="columns">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.4">
-      <rect x="2.5" y="4.5" width="19" height="15" rx="1.5" />
-      <rect x="9" y="4.5" width="6" height="15" fill="#000" fill-opacity="0.55" />
-      <path d="M2.5 9h19" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.75" y="4.25" width="18.5" height="15.5" rx="1.5" />
+      <path d="M2.75 8.75h18.5M9 4.25v15.5M15 4.25v15.5" />
+      <rect x="9" y="8.75" width="6" height="11" fill="#000" stroke="none" />
     </svg>
   </Icon>
   <Icon Name="hierarchy">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.4" stroke-linecap="round">
-      <rect x="3" y="3" width="7" height="4" rx="1" fill="#000" />
-      <rect x="11" y="10" width="10" height="4" rx="1" />
-      <rect x="11" y="17" width="10" height="4" rx="1" />
-      <path d="M6.5 7v12H11M6.5 12H11" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2.75" y="2.75" width="7.5" height="4.5" rx="1" fill="#000" />
+      <rect x="12.25" y="9.75" width="9" height="4.5" rx="1" />
+      <rect x="12.25" y="16.75" width="9" height="4.5" rx="1" />
+      <path d="M6 7.25V18a1 1 0 0 0 1 1h5.25M6 12h6.25" />
     </svg>
   </Icon>
   <Icon Name="sliders">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round">
-      <path d="M3 6h18M3 12h18M3 18h18" stroke-opacity="0.55" />
-      <circle cx="8" cy="6" r="2.2" fill="#000" />
-      <circle cx="16" cy="12" r="2.2" fill="#000" />
-      <circle cx="11" cy="18" r="2.2" fill="#000" />
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 6h2.75M10.25 6H21M3 12h10.75M18.25 12H21M3 18h4.75M12.25 18H21" />
+      <circle cx="8" cy="6" r="2.25" />
+      <circle cx="16" cy="12" r="2.25" />
+      <circle cx="10" cy="18" r="2.25" />
     </svg>
   </Icon>
 </Icons>
