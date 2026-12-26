@@ -20,7 +20,7 @@
       <xs:annotation><xs:documentation>The element edited, from the selected element: steps separated by '/'. Name = property element, Name(prefix:Type) = property element holding that object, prefix:Type = child element, * = every content child, . alone = the selected element itself. Missing elements are created.</xs:documentation></xs:annotation>
     </xs:attribute>
     <xs:attribute name="When" type="xs:string">
-      <xs:annotation><xs:documentation>Shows the element only when all conditions (separated by ';') hold: Property=A|B, Property!=A|B, has:path, !has:path, is:prefix:Type, !is:prefix:Type (the element is of that type or a derived one).</xs:documentation></xs:annotation>
+      <xs:annotation><xs:documentation>Shows the element only when all conditions (separated by ';') hold: Property=A|B, Property!=A|B, set:Property, !set:Property (the XAML sets the property, whatever its value), has:path, !has:path (a child of a derived type counts), is:prefix:Type, !is:prefix:Type (the element is of that type or a derived one).</xs:documentation></xs:annotation>
     </xs:attribute>
   </xs:attributeGroup>
 
@@ -32,6 +32,22 @@
       <xs:enumeration value="List"/>
       <xs:enumeration value="Swatches"/>
       <xs:enumeration value="Positions"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="PropertyKindType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Values"/>
+      <xs:enumeration value="Collections"/>
+      <xs:enumeration value="Numbers"/>
+      <xs:enumeration value="All"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="BindingPartType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Path"/>
+      <xs:enumeration value="StringFormat"/>
     </xs:restriction>
   </xs:simpleType>
 
@@ -104,19 +120,15 @@
     </xs:sequence>
     <xs:attributeGroup ref="Common"/>
     <xs:attribute name="Property" type="xs:string"/>
+    <xs:attribute name="BindingPart" type="BindingPartType">
+      <xs:annotation><xs:documentation>Reads and writes one part of the {Binding} of the property, such as the Path of a column, and keeps the others.</xs:documentation></xs:annotation>
+    </xs:attribute>
     <xs:attribute name="Appearance" type="AppearanceType"/>
     <xs:attribute name="PropertiesOf" type="xs:string">
-      <xs:annotation><xs:documentation>A property of the selected element holding a collection, such as ItemsSource: the choice also lists the properties of its items, as a drop-down (a text box while the items are unknown).</xs:documentation></xs:annotation>
+      <xs:annotation><xs:documentation>A property holding a collection, such as ItemsSource, of the item (inside Items) or else of the selected element: the choice also lists the properties of its items, as a drop-down (a text box while the items are unknown).</xs:documentation></xs:annotation>
     </xs:attribute>
-    <xs:attribute name="PropertyKind">
-      <xs:annotation><xs:documentation>Which properties of the items PropertiesOf lists: Values (default), Collections (such as the children in a tree) or All.</xs:documentation></xs:annotation>
-      <xs:simpleType>
-        <xs:restriction base="xs:string">
-          <xs:enumeration value="Values"/>
-          <xs:enumeration value="Collections"/>
-          <xs:enumeration value="All"/>
-        </xs:restriction>
-      </xs:simpleType>
+    <xs:attribute name="PropertyKind" type="PropertyKindType">
+      <xs:annotation><xs:documentation>Which properties of the items PropertiesOf lists: Values (default), Collections (such as the children in a tree), Numbers (also those one level deeper, such as Sales.Q1) or All.</xs:documentation></xs:annotation>
     </xs:attribute>
     <xs:attribute name="Placeholder" type="xs:string">
       <xs:annotation><xs:documentation>The hint of the text box shown by a PropertiesOf choice while the items are unknown.</xs:documentation></xs:annotation>
@@ -124,7 +136,7 @@
   </xs:complexType>
 
   <xs:complexType name="NumberType">
-    <xs:annotation><xs:documentation>A number: the options as steps, and a box for any other value.</xs:documentation></xs:annotation>
+    <xs:annotation><xs:documentation>A number: the options as steps, and a box for any other value. For a Thickness or a CornerRadius, the box also takes one number per side or corner.</xs:documentation></xs:annotation>
     <xs:sequence>
       <xs:element name="Option" type="OptionType" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
@@ -136,7 +148,7 @@
   </xs:complexType>
 
   <xs:complexType name="ColorType">
-    <xs:annotation><xs:documentation>A brush or color property: the options as swatches (a default palette without options), and a box for any other color.</xs:documentation></xs:annotation>
+    <xs:annotation><xs:documentation>A brush or color property: the options as swatches (a default palette without options), a color picker that also lists the colors of the app, and a box for any other color.</xs:documentation></xs:annotation>
     <xs:sequence>
       <xs:element name="Option" type="OptionType" minOccurs="0" maxOccurs="unbounded"/>
     </xs:sequence>
@@ -147,7 +159,21 @@
   <xs:complexType name="TextType">
     <xs:attributeGroup ref="Common"/>
     <xs:attribute name="Property" type="xs:string" use="required"/>
+    <xs:attribute name="BindingPart" type="BindingPartType"/>
     <xs:attribute name="Placeholder" type="xs:string"/>
+  </xs:complexType>
+
+  <xs:complexType name="SetType">
+    <xs:attribute name="Target" type="xs:string"/>
+    <xs:attribute name="Property" type="xs:string" use="required"/>
+    <xs:attribute name="Value" type="xs:string">
+      <xs:annotation><xs:documentation>Missing: the property is removed.</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="IncludeType">
+    <xs:annotation><xs:documentation>The content of a Fragment of the file, in place of this element.</xs:documentation></xs:annotation>
+    <xs:attribute name="Fragment" type="xs:string" use="required"/>
   </xs:complexType>
 
   <xs:complexType name="PresetsType">
@@ -156,15 +182,7 @@
       <xs:element name="Preset" maxOccurs="unbounded">
         <xs:complexType>
           <xs:sequence>
-            <xs:element name="Set" maxOccurs="unbounded">
-              <xs:complexType>
-                <xs:attribute name="Target" type="xs:string"/>
-                <xs:attribute name="Property" type="xs:string" use="required"/>
-                <xs:attribute name="Value" type="xs:string">
-                  <xs:annotation><xs:documentation>Missing: the preset removes the property.</xs:documentation></xs:annotation>
-                </xs:attribute>
-              </xs:complexType>
-            </xs:element>
+            <xs:element name="Set" type="SetType" maxOccurs="unbounded"/>
           </xs:sequence>
           <xs:attribute name="Label" type="xs:string" use="required"/>
           <xs:attribute name="Icon" type="xs:string"/>
@@ -190,16 +208,12 @@
       <xs:element name="SampleData" type="SampleDataType">
         <xs:annotation><xs:documentation>XAML children inserted into the target (or into Property, with exactly one child).</xs:documentation></xs:annotation>
       </xs:element>
+      <xs:element name="Include" type="IncludeType"/>
     </xs:choice>
   </xs:group>
 
-  <xs:complexType name="ItemsType">
-    <xs:annotation><xs:documentation>Edits each child element at Target (such as the series of a chart) with the settings it contains; Add buttons insert new ones.</xs:documentation></xs:annotation>
-    <xs:choice minOccurs="0" maxOccurs="unbounded">
-      <xs:group ref="ItemContent"/>
-      <xs:element name="Items" type="ItemsType">
-        <xs:annotation><xs:documentation>The children of each item, such as the points of each series, with targets relative to the item.</xs:documentation></xs:annotation>
-      </xs:element>
+  <xs:group name="ItemsOnlyContent">
+    <xs:choice>
       <xs:element name="SubItems">
         <xs:annotation><xs:documentation>The item's own children, listed like the items (same Target, ItemType, settings and Add buttons) at any depth, such as the submenus of a menu.</xs:documentation></xs:annotation>
         <xs:complexType>
@@ -221,8 +235,61 @@
           <xs:attribute name="When" type="xs:string">
             <xs:annotation><xs:documentation>Shows the button only when the conditions hold for the selected element, such as is:prefix:Type.</xs:documentation></xs:annotation>
           </xs:attribute>
+          <xs:attribute name="CopyLast">
+            <xs:annotation><xs:documentation>True: adds a copy of the last item, such as a series with the same data, and the XAML content only when there is no item.</xs:documentation></xs:annotation>
+            <xs:simpleType>
+              <xs:restriction base="xs:string">
+                <xs:enumeration value="True"/>
+                <xs:enumeration value="False"/>
+              </xs:restriction>
+            </xs:simpleType>
+          </xs:attribute>
         </xs:complexType>
       </xs:element>
+      <xs:element name="AddEach">
+        <xs:annotation><xs:documentation>A button that adds an item for each property of the bound items that no item shows yet, such as the columns of a grid. It is hidden when there is none, or while the items are unknown.</xs:documentation></xs:annotation>
+        <xs:complexType>
+          <xs:choice maxOccurs="unbounded">
+            <xs:element name="Template">
+              <xs:annotation><xs:documentation>The XAML of an item: $Property$ is the name of the property, and $Title$ its name in words ("Hire Date"). The first template that fits the property is used.</xs:documentation></xs:annotation>
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:any namespace="##any" processContents="lax"/>
+                </xs:sequence>
+                <xs:attribute name="For">
+                  <xs:simpleType>
+                    <xs:restriction base="xs:string">
+                      <xs:enumeration value="Any"/>
+                      <xs:enumeration value="Boolean"/>
+                      <xs:enumeration value="Number"/>
+                      <xs:enumeration value="Date"/>
+                    </xs:restriction>
+                  </xs:simpleType>
+                </xs:attribute>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="Set" type="SetType">
+              <xs:annotation><xs:documentation>A property of the selected element set at the same time, such as AutoGenerateColumns.</xs:documentation></xs:annotation>
+            </xs:element>
+          </xs:choice>
+          <xs:attribute name="Label" type="xs:string" use="required"/>
+          <xs:attribute name="PropertiesOf" type="xs:string" use="required"/>
+          <xs:attribute name="PropertyKind" type="PropertyKindType"/>
+          <xs:attribute name="Description" type="xs:string"/>
+          <xs:attribute name="When" type="xs:string"/>
+        </xs:complexType>
+      </xs:element>
+    </xs:choice>
+  </xs:group>
+
+  <xs:complexType name="ItemsType">
+    <xs:annotation><xs:documentation>Edits each child element at Target (such as the series of a chart) with the settings it contains; Add buttons insert new ones.</xs:documentation></xs:annotation>
+    <xs:choice minOccurs="0" maxOccurs="unbounded">
+      <xs:group ref="ItemContent"/>
+      <xs:element name="Items" type="ItemsType">
+        <xs:annotation><xs:documentation>The children of each item, such as the points of each series, with targets relative to the item.</xs:documentation></xs:annotation>
+      </xs:element>
+      <xs:group ref="ItemsOnlyContent"/>
     </xs:choice>
     <xs:attributeGroup ref="Common"/>
     <xs:attribute name="ItemLabel" type="xs:string">
@@ -240,38 +307,51 @@
     </xs:choice>
   </xs:group>
 
+  <xs:complexType name="SectionType">
+    <xs:annotation><xs:documentation>A titled group of settings that the user can fold. It starts folded.</xs:documentation></xs:annotation>
+    <xs:group ref="SectionContent" maxOccurs="unbounded"/>
+    <xs:attributeGroup ref="Common"/>
+  </xs:complexType>
+
+  <xs:complexType name="PanelType">
+    <xs:annotation><xs:documentation>A bar button that opens a panel on the left, like the Position panel.</xs:documentation></xs:annotation>
+    <xs:choice maxOccurs="unbounded">
+      <xs:group ref="SectionContent"/>
+      <xs:element name="Section" type="SectionType"/>
+    </xs:choice>
+    <xs:attributeGroup ref="Common"/>
+    <xs:attribute name="Icon" type="xs:string">
+      <xs:annotation><xs:documentation>Name of an icon of icons.xml, shown on the bar button.</xs:documentation></xs:annotation>
+    </xs:attribute>
+    <xs:attribute name="IconOf" type="xs:string">
+      <xs:annotation><xs:documentation>The bar button shows the icon of the current option of the Choice of this property.</xs:documentation></xs:annotation>
+    </xs:attribute>
+  </xs:complexType>
+
   <xs:element name="Designer">
     <xs:complexType>
-      <xs:sequence>
-        <xs:element name="Control" minOccurs="0" maxOccurs="unbounded">
+      <xs:choice minOccurs="0" maxOccurs="unbounded">
+        <xs:element name="Fragment">
+          <xs:annotation><xs:documentation>Content shared by several controls or panels of the file, which Include puts in its place.</xs:documentation></xs:annotation>
+          <xs:complexType>
+            <xs:choice maxOccurs="unbounded">
+              <xs:group ref="SectionContent"/>
+              <xs:group ref="ItemsOnlyContent"/>
+              <xs:element name="Section" type="SectionType"/>
+              <xs:element name="Panel" type="PanelType"/>
+            </xs:choice>
+            <xs:attribute name="Name" type="xs:string" use="required"/>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="Control">
           <xs:complexType>
             <xs:choice minOccurs="0" maxOccurs="unbounded">
               <xs:element name="Toggle" type="ToggleType"/>
               <xs:element name="Choice" type="ChoiceType"/>
               <xs:element name="SetProperty" type="SetPropertyType"/>
               <xs:element name="SampleData" type="SampleDataType"/>
-              <xs:element name="Panel">
-                <xs:annotation><xs:documentation>A bar button that opens a panel on the left, like the Position panel.</xs:documentation></xs:annotation>
-                <xs:complexType>
-                  <xs:choice maxOccurs="unbounded">
-                    <xs:group ref="SectionContent"/>
-                    <xs:element name="Section">
-                      <xs:annotation><xs:documentation>A titled group of settings that the user can fold. It starts folded.</xs:documentation></xs:annotation>
-                      <xs:complexType>
-                        <xs:group ref="SectionContent" maxOccurs="unbounded"/>
-                        <xs:attributeGroup ref="Common"/>
-                      </xs:complexType>
-                    </xs:element>
-                  </xs:choice>
-                  <xs:attributeGroup ref="Common"/>
-                  <xs:attribute name="Icon" type="xs:string">
-                    <xs:annotation><xs:documentation>Name of an icon of icons.xml, shown on the bar button.</xs:documentation></xs:annotation>
-                  </xs:attribute>
-                  <xs:attribute name="IconOf" type="xs:string">
-                    <xs:annotation><xs:documentation>The bar button shows the icon of the current option of the Choice of this property.</xs:documentation></xs:annotation>
-                  </xs:attribute>
-                </xs:complexType>
-              </xs:element>
+              <xs:element name="Panel" type="PanelType"/>
+              <xs:element name="Include" type="IncludeType"/>
             </xs:choice>
             <xs:attribute name="Type" type="xs:QName" use="required">
               <xs:annotation><xs:documentation>prefix:TypeName, resolved with the namespace declarations of the file.</xs:documentation></xs:annotation>
@@ -280,7 +360,7 @@
             <xs:attribute name="HiddenProperties" type="xs:string"/>
           </xs:complexType>
         </xs:element>
-      </xs:sequence>
+      </xs:choice>
     </xs:complexType>
   </xs:element>
 </xs:schema>
