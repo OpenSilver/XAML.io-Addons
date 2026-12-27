@@ -133,6 +133,15 @@
     <xs:attribute name="Placeholder" type="xs:string">
       <xs:annotation><xs:documentation>The hint of the text box shown by a PropertiesOf choice while the items are unknown.</xs:documentation></xs:annotation>
     </xs:attribute>
+    <xs:attribute name="SwapSize">
+      <xs:annotation><xs:documentation>True: for a direction such as Orientation, also swaps the Width and Height of the element when it changes.</xs:documentation></xs:annotation>
+      <xs:simpleType>
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="True"/>
+          <xs:enumeration value="False"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
   </xs:complexType>
 
   <xs:complexType name="NumberType">
